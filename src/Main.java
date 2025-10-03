@@ -15,7 +15,9 @@ public class Main {
             System.out.println("5. Vypnout všechna zařízení");
             System.out.println("6. Přehrát na všech službách");
             System.out.println("7. Ovládání termostatu");
-            System.out.println("8. Konec");
+            System.out.println("8. Vypsani vsech zapnutych zarizeni a vsech sluzeb ktere nejsou stopnute");
+            System.out.println("9. Zmena zazvu zarizeni");
+            System.out.println("10. Konec");
             System.out.print("Vyberte možnost: ");
 
             int volba = scanner.nextInt();
@@ -44,6 +46,12 @@ public class Main {
                     asistent.ovladaniTermostatu();
                     break;
                 case 8:
+                    asistent.vypsaniZapnutychANezastavenych();
+                    break;
+                case 9:
+                    asistent.zmenNazevZarizeni();
+                    break;
+                case 10:
                     System.out.println("Konec programu.");
                     return;
                 default:

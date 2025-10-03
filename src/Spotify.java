@@ -4,6 +4,7 @@
  */
 class Spotify implements IStreamingService {
     private boolean prehravani;
+    private int pocitadlo = 0;
 
     /**
      * Přehrává zadaný titul na Spotify.
@@ -14,6 +15,7 @@ class Spotify implements IStreamingService {
     public void prehrat(String nazevTitulu) {
         prehravani = true;
         System.out.println("Přehrávání na Spotify: " + nazevTitulu);
+        pocitadlo++;
     }
 
     /**
@@ -27,6 +29,11 @@ class Spotify implements IStreamingService {
 
     @Override
     public boolean prehrava() {
+        return prehravani;
+    }
+
+    @Override
+    public boolean isPrehravani() {
         return prehravani;
     }
 }

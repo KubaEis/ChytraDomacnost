@@ -5,6 +5,7 @@
 class SmartLight implements ISmartDevice {
     private String nazev;
     private boolean zapnuto;
+    private int pocitadlo = 0;
 
     /**
      * Vytvoří nové chytré světlo s daným názvem.
@@ -23,6 +24,7 @@ class SmartLight implements ISmartDevice {
     public void zapni() {
         zapnuto = true;
         System.out.println(nazev + " je zapnuto.");
+        pocitadlo++;
     }
 
     /**
@@ -47,5 +49,24 @@ class SmartLight implements ISmartDevice {
             return "vypnuto";
         }
     }
+    @Override
+    public String toString() {
+        return "nazev="+this.nazev+"zapnuto=" + this.zapnuto;
+    }
 
+    public String getNazev() {
+        return nazev;
+    }
+
+    public boolean isZapnuto() {
+        return zapnuto;
+    }
+
+    public void setNazev(String nazev) {
+        this.nazev = nazev;
+    }
+
+    public void setZapnuto(boolean zapnuto) {
+        this.zapnuto = zapnuto;
+    }
 }

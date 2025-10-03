@@ -47,11 +47,80 @@ public class DomaciAsistent {
         }
     }
 
+
+
     /**
      * Odebere chytré zařízení ze seznamu spravovaných zařízení.
      */
     public void odeberZarizeni() {
+        System.out.println("Vyberte typ zařízení:");
+        System.out.println("1. SmartLight");
+        System.out.println("2. SmartThermostat");
+        int typ = scanner.nextInt();
+        scanner.nextLine(); // consume newline
 
+        System.out.print("Zadejte název zařízení: ");
+        String nazev = scanner.nextLine();
+
+        switch (typ) {
+            case 1:
+                for(int i = 0; i<zarizeni.size(); i++){
+                    if (zarizeni.get(i) instanceof SmartLight){
+                        if (((SmartLight) zarizeni.get(i)).getNazev().equals(nazev)){
+                            zarizeni.remove(i);
+                        }
+                    }
+                }
+                break;
+            case 2:
+                for(int i = 0; i<zarizeni.size(); i++){
+                    if (zarizeni.get(i) instanceof SmartThermostat){
+                        if (((SmartThermostat) zarizeni.get(i)).getNazev().equals(nazev)){
+                            zarizeni.remove(i);
+                        }
+                    }
+                }
+                break;
+            default:
+                System.out.println("Neplatný typ zařízení.");
+        }
+    }
+    public void zmenNazevZarizeni() {
+        System.out.println("Vyberte typ zařízení:");
+        System.out.println("1. SmartLight");
+        System.out.println("2. SmartThermostat");
+        int typ = scanner.nextInt();
+        scanner.nextLine(); // consume newline
+
+        System.out.print("Zadejte název zařízení: ");
+        String nazev = scanner.nextLine();
+
+        switch (typ) {
+            case 1:
+                for(int i = 0; i<zarizeni.size(); i++){
+                    if (zarizeni.get(i) instanceof SmartLight){
+                        if (((SmartLight) zarizeni.get(i)).getNazev().equals(nazev)){
+                            System.out.println("Napiste novy nazev zarizeni: ");
+                            String novyNazev = scanner.nextLine();
+                            ((SmartLight) zarizeni.get(i)).setNazev(novyNazev);
+                        }
+                    }
+                }
+                break;
+            case 2:
+                for(int i = 0; i<zarizeni.size(); i++){
+                    if (zarizeni.get(i) instanceof SmartThermostat){
+                        if (((SmartThermostat) zarizeni.get(i)).getNazev().equals(nazev)){
+                            System.out.println("Napiste novy nazev zarizeni: ");
+                            String novyNazev = scanner.nextLine();
+                            ((SmartThermostat) zarizeni.get(i)).setNazev(novyNazev);
+                        }
+                    }
+                }
+                break;
+            default:
+                System.out.println("Neplatný typ zařízení.");
+        }
     }
 
     /**
@@ -77,6 +146,7 @@ public class DomaciAsistent {
      * Vypne všechna spravovaná chytrá zařízení.
      */
     public void vypniVse() {
+
     }
 
     /**
@@ -95,6 +165,11 @@ public class DomaciAsistent {
      * Pokud termostat s daným názvem není nalezen, zobrazí chybovou zprávu.
      */
     public void ovladaniTermostatu() {
+        for(int i = 0; i<zarizeni.size(); i++){
+            if (zarizeni.get(i) instanceof SmartThermostat){
+                System.out.println("Nazev:"+((SmartThermostat) zarizeni.get(i)).getNazev());
+            }
+        }
         System.out.println("Zadejte název termostatu, který chcete ovládat:");
         String nazev = scanner.nextLine();
         for (ISmartDevice z : zarizeni) {
@@ -107,6 +182,23 @@ public class DomaciAsistent {
             }
         }
         System.out.println("Termostat s názvem " + nazev + " nebyl nalezen.");
+    }
+    public void vypsaniZapnutychANezastavenych() {
+        for(int i = 0; i<zarizeni.size(); i++){
+            if (zarizeni.get(i) instanceof ISmartDevice){
+                if(((ISmartDevice) zarizeni.get(i)).isZapnuto()){
+                    System.out.print(zarizeni.get(i).toString());
+                }
+            }
+        }
+        for(int i = 0; i<zarizeni.size(); i++){
+            if (zarizeni.get(i) instanceof IStreamingService){
+                if(((IStreamingService) zarizeni.get(i)).isPrehravani()){
+                    System.out.print(zarizeni.get(i).toString());
+                }
+            }
+        }
+
     }
 
 }
